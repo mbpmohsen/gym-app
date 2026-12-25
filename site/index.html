@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gym App — حضور و غیاب خودکار باشگاه با تشخیص چهره</title>
-<meta name="description" content="برنامه‌ی رایگان و متن‌باز مدیریت باشگاه. یه وبکم معمولی، چهره‌ی اعضا رو می‌شناسه، ورود و خروج رو خودکار ثبت می‌کنه و پایان شهریه رو با صدا اعلام می‌کنه. بدون اینترنت، روی ویندوز.">
+<!-- <meta name="description" content="برنامه‌ی رایگان و متن‌باز مدیریت باشگاه. یه وبکم معمولی، چهره‌ی اعضا رو می‌شناسه، ورود و خروج رو خودکار ثبت می‌کنه و پایان شهریه رو با صدا اعلام می‌کنه. بدون اینترنت، روی ویندوز."> -->
+<meta name="description" content="برنامه‌ی متن‌باز مدیریت باشگاه. یه وبکم معمولی، چهره‌ی اعضا رو می‌شناسه، ورود و خروج رو خودکار ثبت می‌کنه و پایان شهریه رو با صدا اعلام می‌کنه. بدون اینترنت، روی ویندوز.">
 <meta property="og:title" content="Gym App — حضور و غیاب خودکار باشگاه با تشخیص چهره">
-<meta property="og:description" content="یه وبکم بذارید، بقیه‌اش با برنامه. رایگان، متن‌باز و بدون اینترنت.">
+<!-- <meta property="og:description" content="یه وبکم بذارید، بقیه‌اش با برنامه. رایگان، متن‌باز و بدون اینترنت."> -->
+<meta property="og:description" content="یه وبکم بذارید، بقیه‌اش با برنامه. متن‌باز و بدون اینترنت.">
 <meta property="og:image" content="screens/reception.webp">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +42,7 @@
   nav { display: flex; gap: 20px; margin-inline-start: auto; font-size: 15px; align-items: center; }
   nav a { text-decoration: none; color: var(--muted); }
   nav a:hover { color: var(--ink); }
-  nav .free { color: var(--ok); font-weight: 700; }
+  /* nav .free { color: var(--ok); font-weight: 700; } */
   @media (max-width: 680px) { nav .opt { display: none; } }
 
   .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, box-shadow .15s; }
@@ -53,7 +55,7 @@
   .tags { display: flex; gap: 8px; flex-wrap: wrap; }
   @media (max-width: 900px) { .tags { justify-content: center; } }
   .tag { padding: 3px 12px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
-  .tag.free { background: var(--ok-soft); color: var(--ok); }
+  /* .tag.free { background: var(--ok-soft); color: var(--ok); } */
   h1 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.35; margin: 16px 0 14px; font-weight: 900; letter-spacing: -.5px; }
   h1 em { font-style: normal; color: var(--accent); }
   .lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); margin: 0 0 28px; }
@@ -142,11 +144,12 @@
   .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 99px; padding: 6px 16px; font-size: 14px; }
   .chip b { color: var(--accent); }
 
-  /* free */
+  /* Free offer
   .free-box { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; background: var(--surface); border: 2px solid var(--ok); border-radius: 24px; padding: 40px; }
   @media (max-width: 760px) { .free-box { grid-template-columns: 1fr; text-align: center; padding: 28px; gap: 24px; } }
   .price { font-size: clamp(48px, 7vw, 76px); font-weight: 900; color: var(--ok); line-height: 1.1; }
   .price small { display: block; font-size: 16px; color: var(--muted); font-weight: 500; margin-top: 10px; }
+  */
   ul.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; text-align: start; }
   ul.check li { display: flex; gap: 10px; }
   ul.check li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 5px; border-radius: 50%; background: var(--ok) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L20 7'/></svg>") center/13px no-repeat; }
@@ -199,7 +202,7 @@
     <nav>
       <a class="opt" href="#flow">چطوری کار می‌کنه</a>
       <a class="opt" href="#plans">اشتراک‌ها</a>
-      <a class="opt free" href="#free">رایگانه</a>
+      <!-- <a class="opt free" href="#free">رایگانه</a> -->
       <a href="#demo-plans">پلن‌های دمو</a>
     </nav>
   </div>
@@ -208,13 +211,13 @@
 <main>
   <div class="hero wrap">
     <div>
-      <div class="tags"><span class="tag free">کاملاً رایگان</span><span class="tag">متن‌باز</span><span class="tag">بدون اینترنت</span></div>
+      <div class="tags"><!-- <span class="tag free">کاملاً رایگان</span> --><span class="tag">متن‌باز</span><span class="tag">بدون اینترنت</span></div>
       <h1>دوربین <em>چهره‌ی اعضا رو می‌شناسه</em> و ورود و خروج خودش ثبت می‌شه</h1>
       <p class="lead">یه وبکم معمولی بذارید بالای جاکفشی. هر کی بیاد، برنامه از روی چهره تشخیصش می‌ده، ورودش رو ثبت می‌کنه، یه جلسه از اشتراکش کم می‌کنه و با صدا بهش خوش‌آمد می‌گه. پذیرش فقط نگاه می‌کنه.</p>
       <div class="ctas">
         <a class="btn primary" href="https://github.com/mbpmohsen/gym-app/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-          دانلود رایگان برای ویندوز
+          دانلود <!-- رایگان -->برای ویندوز
         </a>
         <a class="btn" href="#demo-plans">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg>
@@ -427,10 +430,11 @@
           <a class="btn" href="demo/?plan=smart#/">امتحان پلن هوشمند</a>
         </article>
       </div>
-      <p>این پلن‌ها فقط برای دمو هستن. <a href="https://github.com/mbpmohsen/gym-app/releases/latest">دانلود رایگان نسخه کامل ویندوز</a> شامل همه امکانات، پشتیبان‌گیری دستی و روزانه و بازیابی هر دو پایگاه داده است.</p>
+      <p>این پلن‌ها فقط برای دمو هستن. <a href="https://github.com/mbpmohsen/gym-app/releases/latest">دانلود <!-- رایگان -->نسخه کامل ویندوز</a> شامل همه امکانات، پشتیبان‌گیری دستی و روزانه و بازیابی هر دو پایگاه داده است.</p>
     </div>
   </section>
 
+  <!--
   <section id="free">
     <div class="wrap">
       <div class="free-box">
@@ -445,6 +449,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <section class="band">
     <div class="wrap">
@@ -492,7 +497,7 @@
       <p class="sub">نسخه‌ی آنلاین توی مرورگر خودتون اجرا می‌شه. عضو اضافه کنید، اشتراک بفروشید و با دکمه‌ی «ورود یک عضو» ببینید دم در چی می‌شه.</p>
       <div class="ctas">
         <a class="btn primary" href="#demo-plans">انتخاب پلن نمایشی</a>
-        <a class="btn" href="https://github.com/mbpmohsen/gym-app/releases/latest">دانلود رایگان</a>
+        <!-- <a class="btn" href="https://github.com/mbpmohsen/gym-app/releases/latest">دانلود رایگان</a> -->
       </div>
     </div>
   </section>
@@ -500,7 +505,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Gym App · رایگان و متن‌باز</span>
+    <span>Gym App · <!-- رایگان و -->متن‌باز</span>
     <span><a href="https://github.com/mbpmohsen/gym-app">کد برنامه</a> · <a href="https://github.com/mbpmohsen/gym-app/issues">گزارش مشکل</a> · <a href="https://github.com/mbpmohsen/gym-app/releases">نسخه‌ها</a></span>
   </div>
 </footer>
