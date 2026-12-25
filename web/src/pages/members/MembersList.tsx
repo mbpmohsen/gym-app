@@ -1,3 +1,4 @@
+import { usePlan } from '@/demo/plans'
 import { useQuery } from '@tanstack/react-query'
 import { ScanFaceIcon, SearchIcon, UserPlusIcon } from 'lucide-react'
 import { useState } from 'react'
@@ -27,6 +28,7 @@ export function remainingText(c: CurrentSub | null): string {
 }
 
 export function MembersList() {
+  const { smart } = usePlan()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [status, setStatus] = useState(ALL)
@@ -107,7 +109,7 @@ export function MembersList() {
                     <span className="flex items-center gap-2">
                       {m.full_name}
                       <span className="text-muted-foreground text-xs font-normal">{GENDER_LABEL[m.gender]}</span>
-                      {!m.face_enrolled && <ScanFaceIcon className="text-warning size-4" aria-label="چهره ثبت نشده" />}
+                      {smart && !m.face_enrolled && <ScanFaceIcon className="text-warning size-4" aria-label="چهره ثبت نشده" />}
                     </span>
                   </TableCell>
                   <TableCell dir="ltr" className="text-end tabular-nums">

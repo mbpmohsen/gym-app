@@ -12,7 +12,7 @@
 
 #define AppName "Gym App"
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #define AppPublisher "Gym App (open source)"
 #define AppUrl "https://github.com/mbpmohsen/gym-app"
@@ -60,6 +60,7 @@ FinishedLabel=Setup has finished installing [name].%n%nOpen it from the desktop 
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
 
 [Files]
+Source: "Backup.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "assets\gym-app.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\face-service\target\release\face-service.exe"; DestDir: "{app}\face-service"; Flags: ignoreversion
 Source: "{#OrtDir}\onnxruntime.dll"; DestDir: "{app}\face-service"; Flags: ignoreversion
@@ -73,6 +74,7 @@ Name: "{commonappdata}\GymApp\face-service"
 Name: "{commonappdata}\GymApp\gym-server"
 
 [Icons]
+Name: "{autoprograms}\Gym App Backup"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\Backup.ps1"""; IconFilename: "{app}\gym-app.ico"
 ; Edge "app" window: looks like a desktop program (no tabs or address bar)
 Name: "{autodesktop}\{#AppName}"; Filename: "{code:EdgePath}"; Parameters: "--app=http://127.0.0.1:7470/"; IconFilename: "{app}\gym-app.ico"; Tasks: desktopicon; Check: HasEdge
 Name: "{autodesktop}\{#AppName}"; Filename: "http://127.0.0.1:7470/"; IconFilename: "{app}\gym-app.ico"; Tasks: desktopicon; Check: not HasEdge
@@ -85,6 +87,7 @@ Filename: "{code:EdgePath}"; Parameters: "--app=http://127.0.0.1:7470/"; Descrip
 Filename: "http://127.0.0.1:7470/"; Description: "Open {#AppName} now"; Flags: postinstall nowait skipifsilent shellexec; Check: not HasEdge
 
 [UninstallRun]
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""GymApp Daily Backup"" /F"; Flags: runhidden waituntilterminated
 Filename: "{app}\gym-server\gym-server.exe"; Parameters: "uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "UninstallGymServer"
 Filename: "{app}\face-service\face-service.exe"; Parameters: "uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "UninstallFaceService"
 

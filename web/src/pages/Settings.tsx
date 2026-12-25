@@ -1,3 +1,4 @@
+import { usePlan } from '@/demo/plans'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { CheckIcon, PlayIcon } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -27,11 +28,20 @@ const SAMPLES: { sound: Sound; label: string }[] = [
 const errorText = (e: unknown) => (e instanceof ApiError ? e.message : String(e))
 
 export function SettingsPage() {
+  const { advanced } = usePlan()
   const q = useSettings()
   return (
     <>
       <PageHeader title="تنظیمات" />
       <div className="grid gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>پشتیبان‌گیری و بازیابی</CardTitle>
+            <CardDescription>در ویندوز، از منوی شروع ابزار Gym App Backup را باز کنید. پوشه مقصد را انتخاب کنید و از اطلاعات باشگاه و چهره‌ها یک فایل پشتیبان بگیرید یا نسخه قبلی را بازیابی کنید.</CardDescription>
+            {advanced && <CardDescription>امکان فعال‌سازی پشتیبان‌گیری روزانه و مشاهده نسخه‌های قبلی در همین ابزار وجود دارد.</CardDescription>}
+            {import.meta.env.VITE_DEMO && <CardDescription>داده‌های این دمو ساختگی هستند. پشتیبان‌گیری فقط در نسخه ویندوز انجام می‌شود.</CardDescription>}
+          </CardHeader>
+        </Card>
         <Appearance />
         {q.data && <GeneralForm initial={q.data} />}
         <PasswordForm />
@@ -113,6 +123,7 @@ function GeneralForm({ initial }: { initial: S }) {
     <Input id={k} type="number" inputMode="numeric" min={1} value={s[k]} onChange={(e) => set(k, Number(e.target.value))} className="w-28" />
   )
 
+  const { smart } = usePlan()
   async function preview(voice: Voice, sound: Sound) {
     try {
       await loadVoice(voice)
@@ -132,13 +143,13 @@ function GeneralForm({ initial }: { initial: S }) {
     >
       <Card>
         <CardHeader>
-          <CardTitle>باشگاه و صدای اعلام</CardTitle>
+          <CardTitle>{smart ? 'باشگاه و صدای اعلام' : 'باشگاه'}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-6">
           <Field label="نام باشگاه" htmlFor="gym_name" hint="بالای منو نمایش داده می‌شود" className="max-w-md">
             <Input id="gym_name" value={s.gym_name} onChange={(e) => set('gym_name', e.target.value)} />
           </Field>
-          <div className="grid gap-3">
+          {smart && <div className="grid gap-3">
             <Label>صدای اعلام</Label>
             <RadioGroup dir="rtl" value={s.voice} onValueChange={(v) => set('voice', v as Voice)} className="flex gap-6">
               {(['male', 'female'] as const).map((v) => (
@@ -158,12 +169,12 @@ function GeneralForm({ initial }: { initial: S }) {
                 </Button>
               ))}
             </div>
-          </div>
+          </div>}
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader>
+        {smart && <><CardHeader>
           <CardTitle>ورود و خروج</CardTitle>
           <CardDescription>قواعد ثبت خودکار با دوربین</CardDescription>
         </CardHeader>
@@ -183,7 +194,7 @@ function GeneralForm({ initial }: { initial: S }) {
               هشدار صوتی ورود در سانس نامعتبر
             </Label>
           </div>
-        </CardContent>
+        </CardContent></>}
         <CardFooter className="border-t">
           <Button type="submit" disabled={save.isPending}>
             ذخیره‌ی تنظیمات

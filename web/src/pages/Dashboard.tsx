@@ -1,3 +1,4 @@
+import { usePlan } from '@/demo/plans'
 // Dashboard (SPEC §6): today at a glance, last 30 days, busy hours, warnings.
 
 import { useQuery } from '@tanstack/react-query'
@@ -39,6 +40,7 @@ type Dash = {
 type FaceHealth = { reachable: boolean; camera?: { connected: boolean; active?: boolean; name?: string }; events?: boolean }
 
 export function DashboardPage() {
+  const { smart, advanced } = usePlan()
   const q = useQuery({ queryKey: ['dashboard'], queryFn: () => get<Dash>('/dashboard'), refetchInterval: 60_000 })
   const health = useQuery({ queryKey: ['face-health'], queryFn: () => get<FaceHealth>('/face/health'), refetchInterval: 10_000 })
   const d = q.data
@@ -49,7 +51,7 @@ export function DashboardPage() {
     <>
       <PageHeader title="داشبورد" />
       <div className="grid gap-6">
-        {(faceProblem || (d && d.no_face > 0)) && (
+        {smart && (faceProblem || (d && d.no_face > 0)) && (
           <div className="grid gap-3">
             {faceProblem && (
               <Alert variant="destructive">
@@ -82,7 +84,7 @@ export function DashboardPage() {
           <Stat icon={HandCoinsIcon} i={6} label="بدهی کل" value={d && toman(d.total_debt)} to="/reports?r=debtors" danger={!!d?.total_debt} />
         </div>
 
-        {d && (
+        {advanced && d && (
           <div className="grid gap-6 xl:grid-cols-2">
             <ChartCard title="درآمد ۳۰ روز اخیر">
               <Bars days={d.days} pick={(x) => x[1]} format={toman} />
@@ -93,7 +95,7 @@ export function DashboardPage() {
           </div>
         )}
 
-        {d && (
+        {advanced && d && (
           <div>
             <h2 className="mb-3 font-semibold">ساعات شلوغی (میانگین ورود، ۳۰ روز اخیر)</h2>
             <Heatmap t={d.busy} />

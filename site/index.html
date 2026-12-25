@@ -168,6 +168,16 @@
   .final .ctas { justify-content: center; }
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+  .demo-options {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:32px 0 24px}
+  .demo-option {display:flex; flex-direction:column; padding:26px; border:1px solid var(--line); background:var(--surface); border-radius:20px}
+  .demo-option.featured {border:2px solid var(--accent); box-shadow:var(--shadow)}
+  .demo-option h3 {display:flex; align-items:center; justify-content:space-between; margin:0; font-size:1.55rem}
+  .demo-option small {background:var(--accent-soft); color:var(--accent); padding:3px 12px; font-size:.8rem; border-radius:20px}
+  .demo-option p {color:var(--muted); margin:8px 0 18px}
+  .demo-option .check {margin:0 0 26px; padding:0}
+  .demo-option .btn {margin-top:auto; justify-content:center}
+  #demo-plans {scroll-margin-top:68px}
+  @media(max-width:850px){.demo-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -190,7 +200,7 @@
       <a class="opt" href="#flow">چطوری کار می‌کنه</a>
       <a class="opt" href="#plans">اشتراک‌ها</a>
       <a class="opt free" href="#free">رایگانه</a>
-      <a href="demo/">دموی آنلاین</a>
+      <a href="#demo-plans">پلن‌های دمو</a>
     </nav>
   </div>
 </header>
@@ -206,7 +216,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
           دانلود رایگان برای ویندوز
         </a>
-        <a class="btn" href="demo/">
+        <a class="btn" href="#demo-plans">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg>
           دموی آنلاین
         </a>
@@ -246,7 +256,7 @@
           <div class="flow-text">
             <span class="num">۱</span>
             <h3>عضو رو ثبت کنید و یه بار چهره‌ش رو بگیرید</h3>
-            <p>اسم و شماره رو وارد کنید. عضو چند ثانیه جلوی دوربین وایمیسه و سرش رو کمی تکون می‌ده، برنامه هم خودش راهنمایی می‌کنه: «نزدیک‌تر بیا»، «صاف نگاه کن». از چهره عکسی نگه داشته نمی‌شه، فقط یه سری عدد که باهاش می‌شه تشخیصش داد.</p>
+            <p>اسم و شماره رو وارد کنید. عضو چند ثانیه جلوی دوربین وایمیسه و سرش رو کمی تکون می‌ده، برنامه هم خودش راهنمایی می‌کنه: «نزدیک‌تر بیا»، «صاف نگاه کن». برای تشخیص چهره، الگوی عددی روی کامپیوتر باشگاه ذخیره می‌شه.</p>
             <span class="auto you"><svg width="14" height="14"><use href="#i-hand"/></svg> فقط یه بار، کار شما</span>
           </div>
           <div class="flow-visual">
@@ -383,6 +393,44 @@
     </div>
   </section>
 
+  <section id="demo-plans" class="band">
+    <div class="wrap">
+      <span class="eyebrow">دموی تعاملی با داده‌های نمونه</span>
+      <h2>از کجای باشگاه شروع کنیم؟</h2>
+      <p class="sub">یک پلن رو برای شروع انتخاب کنید. در طول دمو هر وقت خواستید می‌تونید بین پلن‌ها جابه‌جا بشید.</p>
+      <div class="demo-options">
+        <article class="demo-option">
+          <h3>پایه</h3>
+          <p>برای کارهای روزمره پذیرش</p>
+          <ul class="check">
+            <li>ثبت اعضا و فروش اشتراک</li><li>ثبت پرداخت و پیگیری بدهی‌ها</li>
+            <li>ورود و خروج دستی</li><li>آمار امروز باشگاه</li>
+          </ul>
+          <a class="btn" href="demo/?plan=basic#/members">امتحان پلن پایه</a>
+        </article>
+        <article class="demo-option featured">
+          <h3>حرفه‌ای <small>پیشنهاد ما</small></h3>
+          <p>همه امکانات پایه برای مدیر باشگاه</p>
+          <ul class="check">
+            <li>مدیریت سانس‌ها</li><li>گزارش درآمد و تردد</li>
+            <li>نمودارهای ماهانه و ساعت‌های شلوغ</li><li>خروجی اکسل و شماره‌ها در ویندوز</li>
+          </ul>
+          <a class="btn primary" href="demo/?plan=pro#/dashboard">امتحان پلن حرفه‌ای</a>
+        </article>
+        <article class="demo-option">
+          <h3>هوشمند</h3>
+          <p>همه امکانات حرفه‌ای به‌همراه پذیرش خودکار</p>
+          <ul class="check">
+            <li>شبیه‌سازی تشخیص چهره</li><li>ثبت ورود و خروج خودکار</li>
+            <li>خوشامدگویی و هشدار صوتی</li><li>بررسی چهره‌های ناشناس</li>
+          </ul>
+          <a class="btn" href="demo/?plan=smart#/">امتحان پلن هوشمند</a>
+        </article>
+      </div>
+      <p>این پلن‌ها فقط برای دمو هستن. <a href="https://github.com/mbpmohsen/gym-app/releases/latest">دانلود رایگان نسخه کامل ویندوز</a> شامل همه امکانات، پشتیبان‌گیری دستی و روزانه و بازیابی هر دو پایگاه داده است.</p>
+    </div>
+  </section>
+
   <section id="free">
     <div class="wrap">
       <div class="free-box">
@@ -391,7 +439,7 @@
           <li>نه قیمت داره، نه اشتراک ماهانه، نه نسخه‌ی پولی با امکانات بیشتر.</li>
           <li>ثبت‌نام و حساب کاربری نمی‌خواد. نصبش کنید و استفاده کنید.</li>
           <li>اطلاعات باشگاه روی کامپیوتر خودتون می‌مونه و چیزی به اینترنت فرستاده نمی‌شه.</li>
-          <li>از چهره‌ی اعضا عکس نگه نمی‌داره. دوربین هم فقط وقتی برنامه بازه روشنه.</li>
+          <li>تصاویر رویدادهای دوربین روی همین کامپیوتر نگهداری و پس از ۹۰ روز پاک‌سازی می‌شن.</li>
           <li>کدش کامل روی گیت‌هابه. هر کسی می‌تونه ببینه، تغییرش بده یا بهترش کنه.</li>
         </ul>
       </div>
@@ -443,7 +491,7 @@
       <h2>قبل از نصب، یه دور تستش کنید</h2>
       <p class="sub">نسخه‌ی آنلاین توی مرورگر خودتون اجرا می‌شه. عضو اضافه کنید، اشتراک بفروشید و با دکمه‌ی «ورود یک عضو» ببینید دم در چی می‌شه.</p>
       <div class="ctas">
-        <a class="btn primary" href="demo/">دموی آنلاین</a>
+        <a class="btn primary" href="#demo-plans">انتخاب پلن نمایشی</a>
         <a class="btn" href="https://github.com/mbpmohsen/gym-app/releases/latest">دانلود رایگان</a>
       </div>
     </div>

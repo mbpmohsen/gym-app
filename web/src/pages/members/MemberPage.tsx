@@ -1,3 +1,4 @@
+import { usePlan } from '@/demo/plans'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArchiveIcon, ArchiveRestoreIcon, ArrowRightIcon, BanknoteIcon, HandIcon, LogInIcon, LogOutIcon, PencilIcon, PlusIcon, ScanFaceIcon, TimerOffIcon, Trash2Icon } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -26,6 +27,7 @@ import { MemberForm } from './MemberForm'
 const errorText = (e: unknown) => (e instanceof ApiError ? e.message : String(e))
 
 export function MemberPage() {
+  const { smart } = usePlan()
   const id = Number(useParams().id)
   const qc = useQueryClient()
   const q = useQuery({ queryKey: ['member', id], queryFn: () => get<MemberDetail>(`/members/${id}`) })
@@ -34,8 +36,8 @@ export function MemberPage() {
   const wizard = params.get('step') === 'face' // just created: face, then first subscription
 
   useEffect(() => {
-    if (wizard && q.data) setDialog('face')
-  }, [wizard, q.data?.id])
+    if (wizard && q.data) setDialog(smart ? 'face' : 'sell')
+  }, [wizard, q.data?.id, smart])
 
   function closeDialog() {
     if (dialog === 'face') void cancelFaceEnroll()
@@ -132,7 +134,7 @@ export function MemberPage() {
       </header>
 
       <div className="grid gap-6">
-        {!m.face_enrolled && !m.archived && (
+        {smart && !m.face_enrolled && !m.archived && (
           <Alert variant="warning">
             <ScanFaceIcon />
             <AlertTitle>چهره ثبت نشده</AlertTitle>
@@ -240,12 +242,12 @@ export function MemberPage() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>یادداشت و چهره</CardTitle>
+              <CardTitle>{smart ? 'یادداشت و چهره' : 'یادداشت'}</CardTitle>
             </CardHeader>
             <CardContent>
               <p className={cn('text-sm whitespace-pre-wrap', !m.notes && 'text-muted-foreground')}>{m.notes || 'یادداشتی ندارد.'}</p>
               <p className="text-muted-foreground mt-4 text-xs">عضو از {jalaliDate(m.created_at)}</p>
-              {m.face_enrolled && !m.archived && (
+              {smart && m.face_enrolled && !m.archived && (
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4 text-sm">
                   <ScanFaceIcon className="text-success size-4" />
                   <span>چهره ثبت شده</span>
@@ -323,7 +325,7 @@ export function MemberPage() {
       </div>
 
       <Dialog open={dialog !== null} onOpenChange={(o) => !o && closeDialog()}>
-        {dialog === 'face' && (
+        {smart && dialog === 'face' && (
           <FaceEnrollDialog
             member={m}
             onDone={() => {

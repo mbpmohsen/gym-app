@@ -6,6 +6,7 @@
 //! created with defaults on first run.
 
 mod assets;
+mod backup;
 mod auth;
 mod db;
 mod domain;
@@ -94,6 +95,7 @@ fn main() -> Result<()> {
     // absolute: a Windows service starts in System32, not in our folder
     let config_path = std::path::absolute(config_path)?;
     match command {
+        "snapshot" | "validate-backup" => backup::run(command, &args[1..]),
         "run" => serve(&config_path, Shutdown::CtrlC, false),
         #[cfg(windows)]
         "install" => service::install(&config_path),

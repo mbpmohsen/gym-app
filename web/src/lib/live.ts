@@ -8,6 +8,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
 
+import { currentPlan } from '@/demo/plans'
 import { play, type Sound } from '@/lib/audio'
 import type { Flag, Status } from '@/lib/types'
 
@@ -53,7 +54,7 @@ export function useLive() {
       }
       if (ev.kind === 'entry' && ev.flags.includes('wrong_shift')) toast.error(`${ev.name}: سانس نامعتبر`)
       else if (ev.kind === 'entry' && ev.status !== 'ok') toast.warning(`${ev.name}: پایان شهریه یا بدهی`)
-      if (ev.sound && leader) play(ev.sound).catch((e) => console.error('sound failed', e))
+      if (ev.sound && leader && currentPlan() === 'smart') play(ev.sound).catch((e) => console.error('sound failed', e))
     }
     if (import.meta.env.VITE_DEMO) {
       let off = () => {}

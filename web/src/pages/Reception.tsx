@@ -1,3 +1,4 @@
+import { usePlan } from '@/demo/plans'
 // Reception: the page that stays open all day (SPEC §5). Live list of today's
 // entries and exits, cards for faces the camera couldn't place, manual entry.
 
@@ -53,6 +54,7 @@ function readPreviewPref(): boolean {
 type FaceHealth = { reachable: boolean; camera?: { connected: boolean; active?: boolean; name?: string }; events?: boolean }
 
 export function ReceptionPage() {
+  const { smart, advanced } = usePlan()
   const qc = useQueryClient()
   // the live stream (Layout) invalidates this on every event; the interval is only a safety net
   const q = useQuery({ queryKey: ['reception'], queryFn: () => get<Reception>('/reception'), refetchInterval: 60_000 })
@@ -104,15 +106,15 @@ export function ReceptionPage() {
   const data = q.data
   return (
     <>
-      <PageHeader title="پذیرش" description="این پنجره را باز بگذارید: دوربین فقط وقتی برنامه باز است روشن است و ۲ دقیقه بعد از بستن آن خاموش می‌شود.">
+      <PageHeader title="پذیرش" description={smart ? "این پنجره را باز بگذارید: دوربین فقط وقتی برنامه باز است روشن است و ۲ دقیقه بعد از بستن آن خاموش می‌شود." : "برای ثبت ورود، عضو را از فهرست انتخاب کنید."}>
         <div className="flex flex-wrap items-center gap-2">
-          <ShiftNow />
+          {advanced && <ShiftNow />}
           <Stat label="الان داخل" value={data?.inside} />
           <Stat label="ورود امروز" value={data?.entries_today} />
-          <Button variant="outline" onClick={togglePreview}>
+          {smart && <Button variant="outline" onClick={togglePreview}>
             {preview ? <VideoOffIcon /> : <VideoIcon />}
             {preview ? 'بستن دوربین' : 'نمایش دوربین'}
-          </Button>
+          </Button>}
           <Button onClick={() => setPicking({})}>
             <LogInIcon />
             ورود دستی
@@ -121,7 +123,7 @@ export function ReceptionPage() {
       </PageHeader>
 
       <div className="grid gap-6">
-        {problem && (
+        {smart && problem && (
           <Alert variant="destructive">
             <CameraIcon />
             <AlertTitle>{problem}</AlertTitle>
@@ -129,13 +131,13 @@ export function ReceptionPage() {
           </Alert>
         )}
 
-        {preview && (
+        {smart && preview && (
           <Card className="overflow-hidden p-0">
             <img src={previewSrc()} alt="تصویر زنده‌ی دوربین" className="mx-auto aspect-[4/3] max-h-80 bg-black object-contain" />
           </Card>
         )}
 
-        {data && data.face_events.length > 0 && (
+        {smart && data && data.face_events.length > 0 && (
           <section>
             <h2 className="text-muted-foreground mb-3 text-sm font-medium">نیاز به بررسی</h2>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

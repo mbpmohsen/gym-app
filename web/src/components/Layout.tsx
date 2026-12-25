@@ -1,7 +1,9 @@
+import { usePlan } from '@/demo/plans'
 // App shell: sidebar on the right (RTL), header with date / sound / theme, content.
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  LockIcon,
   CameraIcon,
   CameraOffIcon,
   CalendarClockIcon,
@@ -29,6 +31,8 @@ import { jalaliDate, weekday } from '@/lib/format'
 import { useLive, useSoundLeader } from '@/lib/live'
 import { cn } from '@/lib/utils'
 
+import { selectPlan } from '@/demo/plans'
+const restricted = (path: string) => ['/reports', '/shifts'].includes(path)
 const NAV = [
   { to: '/', label: 'پذیرش', icon: DoorOpenIcon, end: true },
   { to: '/members', label: 'اعضا', icon: UsersIcon },
@@ -53,6 +57,7 @@ export function useSettings() {
 }
 
 export function Layout() {
+  const { smart, advanced } = usePlan()
   const qc = useQueryClient()
   const settings = useSettings()
   const voice = settings.data?.voice
@@ -91,7 +96,7 @@ export function Layout() {
                   }
                 >
                   <n.icon className="size-[18px]" />
-                  {n.label}
+                  {n.label}{!advanced && restricted(n.to) && <LockIcon className="ms-auto size-4" />}
                 </NavLink>
               </li>
             ))}
@@ -111,18 +116,22 @@ export function Layout() {
             <span className="text-foreground font-medium">{weekday(new Date())}</span> {jalaliDate(new Date())}
           </p>
           <div className="flex items-center gap-1">
-            <FaceStatus />
-            <SoundStatus />
+            {smart && <><FaceStatus /><SoundStatus /></>}
             <ThemeMenu />
           </div>
         </header>
+        {import.meta.env.VITE_DEMO && <DemoBar />}
         <main className="mx-auto w-full max-w-6xl flex-1 px-8 py-8">
           <motion.div key={page} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
-            <Outlet />
+            {!advanced && restricted(page.replace(/\/$/, '').toLowerCase()) ? (
+              <div className="bg-card grid justify-items-center gap-4 rounded-xl border p-10">
+                <LockIcon />
+                <p>سانس‌ها و گزارش‌ها در پلن حرفه‌ای و هوشمند فعال هستند.</p>
+                <Button onClick={() => selectPlan('pro')}>امتحان پلن حرفه‌ای</Button>
+              </div>
+            ) : <Outlet />}
           </motion.div>
-          {import.meta.env.VITE_DEMO && <div className="h-20" />}
         </main>
-        {import.meta.env.VITE_DEMO && <DemoBar />}
       </div>
     </div>
   )
